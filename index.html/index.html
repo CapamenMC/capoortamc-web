@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaportaMC Dashboard</title>
+    <!-- Harici Kütüphaneler -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #060b18; color: white; scroll-behavior: smooth; }
+        .glass-card { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .feature-card { transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05); }
+        .feature-card:hover { transform: translateY(-5px); background: rgba(99, 102, 241, 0.1); border-color: rgba(99, 102, 241, 0.3); }
+        .command-badge { background: rgba(99, 102, 241, 0.2); color: #818cf8; padding: 4px 10px; border-radius: 8px; font-family: monospace; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- Landing Page -->
+        <div id="landing-view">
+            <!-- Navigation -->
+            <nav class="flex justify-between items-center px-6 md:px-20 py-8 sticky top-0 bg-[#060b18]/80 backdrop-blur-md z-50">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                        <i data-lucide="layout"></i>
+                    </div>
+                    <span class="text-xl font-extrabold">Caporta<span class="text-indigo-500">MC</span></span>
+                </div>
+                <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-400">
+                    <a href="#features" class="hover:text-white transition">Özellikler</a>
+                    <a href="#commands" class="hover:text-white transition">Komutlar</a>
+                    <a href="#support" class="hover:text-white transition">Destek</a>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <main class="flex flex-col items-center justify-center text-center px-6 pt-20 pb-32">
+                <div class="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full text-indigo-400 text-sm font-bold mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                    </span>
+                    En Gelişmiş Minecraft Discord Botu
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                    Sunucunu <span class="text-indigo-500">Zirveye</span> Taşı
+                </h1>
+                <p class="text-slate-400 text-lg max-w-2xl mb-12 italic">
+                    CaportaMC ile sunucunu koru, üyelerini eğlendir ve her şeyi tek bir yerden yönet.
+                </p>
+                
+                <div class="flex flex-col items-center gap-4">
+                    <!-- Sunucuya Ekle Butonu -->
+                    <a href="https://discord.com/oauth2/authorize?client_id=1485725327354237049&permissions=8&scope=bot+applications.commands" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 px-12 py-5 rounded-2xl font-black text-xl flex items-center gap-3 shadow-2xl shadow-indigo-600/40 transition-all hover:scale-105 active:scale-95 text-white">
+                        <i data-lucide="plus-circle"></i> SUNUCUYA EKLE
+                    </a>
+                    <p class="text-slate-500 text-xs mt-2 uppercase tracking-widest font-bold text-white/50">Saniyeler içinde kurulumu yap</p>
+                </div>
+            </main>
+
+            <!-- Özellikler Bölümü -->
+            <section id="features" class="px-6 md:px-20 py-24 bg-slate-900/30">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold mb-4">Neden CaportaMC?</h2>
+                    <div class="w-20 h-1 bg-indigo-500 mx-auto rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="feature-card glass-card p-8 rounded-3xl">
+                        <div class="w-12 h-12 bg-blue-500/20 text-blue-400 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-white">Gelişmiş Koruma</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Küfür, reklam ve spam filtreleri ile sunucun her zaman güvende kalır.</p>
+                    </div>
+                    <div class="feature-card glass-card p-8 rounded-3xl">
+                        <div class="w-12 h-12 bg-green-500/20 text-green-400 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-white">Yüksek Hız</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Modern altyapımız sayesinde komutlara anında yanıt alırsın, gecikme yaşamazsın.</p>
+                    </div>
+                    <div class="feature-card glass-card p-8 rounded-3xl">
+                        <div class="w-12 h-12 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="music"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-white">Müzik Sistemi</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">YouTube ve Spotify desteği ile kesintisiz müzik keyfini sunucuna taşı.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Komutlar Bölümü -->
+            <section id="commands" class="px-6 md:px-20 py-24">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-black mb-4">Bot Komutları</h2>
+                    <p class="text-slate-400 italic">CaportaMC ile kullanabileceğin temel komut listesi.</p>
+                    <div class="w-24 h-1 bg-indigo-500 mx-auto rounded-full mt-4"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <!-- Yönetim Komutları -->
+                    <div class="glass-card p-8 rounded-[2rem] border-l-4 border-l-red-500">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-3 text-red-400">
+                            <i data-lucide="shield"></i> Yönetim
+                        </h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="command-badge">!temizle</span>
+                            <span class="command-badge">!sustur</span>
+                            <span class="command-badge">!sunucukur</span>
+                            <span class="command-badge">!sakakanka</span>
+                        </div>
+                    </div>
+
+                    <!-- Müzik Komutları -->
+                    <div class="glass-card p-8 rounded-[2rem] border-l-4 border-l-purple-500">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-3 text-purple-400">
+                            <i data-lucide="music-2"></i> Müzik
+                        </h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="command-badge">!oynat</span>
+                            <span class="command-badge">!durdur</span>
+                            <span class="command-badge">!ayril</span>
+                        </div>
+                    </div>
+
+                    <!-- Oyun Komutları -->
+                    <div class="glass-card p-8 rounded-[2rem] border-l-4 border-l-green-500">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-3 text-green-400">
+                            <i data-lucide="gamepad-2"></i> Oyun
+                        </h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="command-badge">!mcsunucu</span>
+                        </div>
+                    </div>
+
+                    <!-- Bilgi Komutları -->
+                    <div class="glass-card p-8 rounded-[2rem] border-l-4 border-l-blue-500">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-3 text-blue-400">
+                            <i data-lucide="info"></i> Bilgi
+                        </h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="command-badge">!kurallar</span>
+                            <span class="command-badge">!kurucu</span>
+                            <span class="command-badge">!sunucu</span>
+                            <span class="command-badge">!belesrol</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Destek Bölümü -->
+            <section id="support" class="px-6 md:px-20 py-24 bg-indigo-600/10">
+                <div class="glass-card max-w-5xl mx-auto rounded-[3rem] p-12 text-center overflow-hidden relative">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-600/20 blur-[100px] -z-10"></div>
+                    <h2 class="text-4xl font-black mb-6">Bir Sorun mu Var?</h2>
+                    <p class="text-slate-300 mb-10 max-w-xl mx-auto italic">Destek ekibimiz size yardımcı olmak için burada. Her türlü soru ve öneriniz için bize ulaşabilirsiniz.</p>
+                    <a href="https://discord.gg/R6uAdbxXZJ" target="_blank" class="inline-flex items-center gap-3 bg-white text-indigo-600 px-10 py-4 rounded-2xl font-bold hover:bg-slate-100 transition shadow-xl">
+                        <i data-lucide="message-circle"></i> DESTEK SUNUCUSUNA KATIL
+                    </a>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="py-12 border-t border-slate-800 text-center text-slate-500 text-sm">
+                <p>&copy; 2024 CaportaMC. Tüm Hakları Saklıdır.</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // İkonları başlat
+        lucide.createIcons();
+    </script>
+</body>
+</html>
